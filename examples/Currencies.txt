@@ -1,0 +1,3 @@
+United States#//#USD#//#US Dollar#//#1.00
+Saudi Arabia#//#SAR#//#Saudi Riyal#//#3.75
+Euro Area#//#EUR#//#Euro#//#0.90
