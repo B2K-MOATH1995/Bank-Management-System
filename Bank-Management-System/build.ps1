@@ -12,12 +12,12 @@ try {
     switch ([IO.Path]::GetFileName($compilerPath)) {
         'cl.exe' {
             & $compilerPath /nologo /std:c++17 /EHsc /utf-8 /D_CRT_SECURE_NO_WARNINGS `
-                /Isrc/bank /Isrc/core /Isrc/screens src/main.cpp `
+                main.cpp `
                 /Fobuild/main.obj /Febuild/BankManagementSystem.exe
         }
         'clang++.exe' {
             & $compilerPath -std=c++17 -fms-extensions -static `
-                -Isrc/bank -Isrc/core -Isrc/screens src/main.cpp `
+                main.cpp `
                 -o build/BankManagementSystem.exe
         }
         default {
@@ -27,6 +27,13 @@ try {
 
     if ($LASTEXITCODE -ne 0) {
         throw "C++ build failed with exit code $LASTEXITCODE."
+    }
+
+    foreach ($sampleFile in 'Clients.txt', 'Currencies.txt', 'Users.txt') {
+        $runtimeFile = Join-Path $outputFolder $sampleFile
+        if (!(Test-Path -LiteralPath $runtimeFile)) {
+            Copy-Item -LiteralPath $sampleFile -Destination $runtimeFile
+        }
     }
 }
 finally {

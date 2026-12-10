@@ -1,6 +1,6 @@
 # Bank Management System
 
-A Windows console application that simulates banking operations with C++ classes, role-based permissions, and file-based storage.
+A Windows C++ console application that simulates banking operations with role-based permissions and file-based storage.
 
 ## Features
 
@@ -10,48 +10,55 @@ A Windows console application that simulates banking operations with C++ classes
 - Review successful logins by timestamp, username, and permission level.
 - List currencies, update sample rates, and calculate conversions.
 
-## Build
+## Build and run in Visual Studio
 
-Use Windows and open the **Developer PowerShell for Visual Studio** with the Desktop development with C++ workload installed. From the repository root, run:
+1. Install the **Desktop development with C++** workload with the **MSVC v143** x64 toolset and a Windows SDK.
+2. Open `Bank-Management-System.sln` from the repository root.
+3. Choose **Debug | x64** and press **Ctrl+F5** to build and run.
+
+Sign in with username **demo** and password **demo-only**. The build copies the fictional sample data to the build output directory on first use. Later builds preserve the data already there.
+
+## Build from PowerShell
+
+From the repository root, run the following in Developer PowerShell for Visual Studio:
 
 ```powershell
-.\build.ps1
+.\Bank-Management-System\build.ps1
 ```
 
-A Windows LLVM-MinGW compiler also works. Pass the path to its `clang++.exe`:
+To build with a Windows LLVM-MinGW toolchain, pass its `clang++.exe`:
 
 ```powershell
-.\build.ps1 -Compiler 'C:\tools\llvm-mingw\bin\clang++.exe'
+.\Bank-Management-System\build.ps1 -Compiler 'C:\tools\llvm-mingw\bin\clang++.exe'
 ```
 
-Both commands build `build\BankManagementSystem.exe`.
-
-## Run with sample data
-
-From the repository root, create a fresh working directory and copy in the example files. The program reads and writes data relative to its current working directory.
+Run the application from its build output directory so it can find the data files:
 
 ```powershell
-New-Item -ItemType Directory run
-Copy-Item .\examples\*.txt .\run\
-Push-Location .\run
+Push-Location .\Bank-Management-System\build
 try {
-    & ..\build\BankManagementSystem.exe
+    & .\BankManagementSystem.exe
 } finally {
     Pop-Location
 }
 ```
 
-Sign in with username **demo** and password **demo-only**. The sample records are fictional and the example exchange rates are fixed. On later runs, launch from `run\` to keep the changes you made. The application writes login and transfer logs as those actions occur.
+## Repository layout
 
-This project is a learning simulation. Use fictional data only. Amounts use floating-point arithmetic and the user store uses reversible password encoding.
+```text
+Bank-Management-System/
+├── Bank-Management-System.sln
+├── Bank-Management-System/
+│   ├── Bank-Management-System.vcxproj
+│   ├── main.cpp
+│   ├── *.h
+│   ├── Clients.txt
+│   ├── Currencies.txt
+│   ├── Users.txt
+│   └── build.ps1
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
 
-## Project layout
-
-| Path | Contents |
-| --- | --- |
-| `src/main.cpp` | Application entry point |
-| `src/bank/` | Clients, users, transactions, and currencies |
-| `src/core/` | Date, string, input, and shared helpers |
-| `src/screens/` | Menus and console screens |
-| `examples/` | Sample users, accounts, and exchange rates |
-| `build.ps1` | Windows build command |
+The sample exchange rates are fixed. Use fictional data only. Amounts use floating-point arithmetic and the user store uses reversible password encoding.
